@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mycodex</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">MC</div>
+          <div>
+            <h1>mycodex</h1>
+            <p>Multi-model coding workspace</p>
+          </div>
+        </div>
+
+        <button id="newSessionButton" class="primary-button">New Session</button>
+
+        <div class="sidebar-section">
+          <div class="section-label">Sessions</div>
+          <div id="sessionList" class="session-list"></div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-label">Quick Brief</div>
+          <textarea id="workspaceBrief" class="brief-input" placeholder="Project notes, style rules, API constraints..."></textarea>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-label">Toolbox</div>
+          <div class="tool-grid">
+            <button id="indexProjectButton" class="ghost-button">Index Project</button>
+            <button id="testProviderButton" class="ghost-button">Test Provider</button>
+          </div>
+          <input id="toolPathInput" class="compact-input" type="text" placeholder="Path, e.g. public/app.js" />
+          <input id="toolSearchInput" class="compact-input" type="text" placeholder="Search text" />
+          <input id="toolShellInput" class="compact-input" type="text" placeholder="Shell command, e.g. ls -la" />
+          <div class="tool-grid">
+            <button id="inspectButton" class="ghost-button">Inspect</button>
+            <button id="readFileButton" class="ghost-button">Read File</button>
+            <button id="searchCodeButton" class="ghost-button">Search Code</button>
+            <button id="runShellButton" class="ghost-button">Run Shell</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">Workspace</div>
+            <h2 id="sessionTitle">New Session</h2>
+          </div>
+          <div class="status-row">
+            <span id="providerBadge" class="badge">OpenAI Compatible</span>
+            <span id="streamBadge" class="badge">Streaming On</span>
+            <span id="statusBadge" class="badge muted">Idle</span>
+          </div>
+        </header>
+
+        <section id="messageList" class="message-list"></section>
+
+        <section class="composer">
+          <label class="section-label" for="systemPrompt">System Prompt</label>
+          <textarea id="systemPrompt" class="system-prompt" placeholder="You are mycodex, a coding partner focused on implementation..."></textarea>
+
+          <label class="section-label" for="promptInput">Prompt</label>
+          <textarea id="promptInput" class="prompt-input" placeholder="Ask for a feature, bug fix, refactor, or code review..."></textarea>
+
+          <div class="composer-actions">
+            <button id="sendButton" class="primary-button">Send</button>
+            <button id="clearMessagesButton" class="ghost-button">Clear Messages</button>
+            <button id="exportButton" class="ghost-button">Export JSON</button>
+          </div>
+        </section>
+      </main>
+
+      <aside class="settings-panel">
+        <div class="panel-header">
+          <div class="eyebrow">Model Router</div>
+          <h3>Provider Settings</h3>
+        </div>
+
+        <label class="field">
+          <span>Provider</span>
+          <select id="providerSelect"></select>
+        </label>
+
+        <label class="field">
+          <span>Model</span>
+          <input id="modelInput" type="text" />
+        </label>
+
+        <label class="field">
+          <span>Base URL</span>
+          <input id="baseUrlInput" type="text" />
+        </label>
+
+        <label class="field">
+          <span>API Key</span>
+          <input id="apiKeyInput" type="password" placeholder="Stored in your browser only" />
+        </label>
+
+        <label class="field">
+          <span>Temperature</span>
+          <input id="temperatureInput" type="range" min="0" max="1" step="0.1" />
+          <strong id="temperatureValue">0.4</strong>
+        </label>
+
+        <label class="toggle-row">
+          <input id="streamingToggle" type="checkbox" checked />
+          <span>Use streaming responses</span>
+        </label>
+
+        <div class="provider-notes">
+          <div class="section-label">Tool Layer</div>
+          <p>Built-in tools stay inside the current workspace.</p>
+          <p>Supported now: file inspect, read, write, text search, shell command, and project indexing.</p>
+        </div>
+
+        <div class="tool-output">
+          <div class="section-label">Tool Output</div>
+          <pre id="toolOutput" class="tool-output-pre">Tool results will appear here.</pre>
+        </div>
+      </aside>
+    </div>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="message-meta">
+          <span class="role"></span>
+          <span class="timestamp"></span>
+        </div>
+        <pre class="message-content"></pre>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>
